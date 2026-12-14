@@ -12,16 +12,16 @@ scrape_configs:
     docker_sd_configs:
       - host: unix:///var/run/docker.sock
         refresh_interval: 5s
-        filters:
-          - name: ancestor
-            values: ["ghcr.io/*/devops-intern-final*"]
     relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(app|nginx-.*)'
+        action: keep
       - source_labels: ['__meta_docker_container_name']
         regex: '/(.*)'
         target_label: container
       - target_label: job
         replacement: nginx-app
-      - source_labels: ['__meta_docker_container_label_com_hashicorp_nomad_alloc_id']
-        target_label: nomad_alloc_id
-      - source_labels: ['__meta_docker_container_label_com_hashicorp_nomad_job_name']
+      - source_labels: ['__meta_docker_container_label_service']
         target_label: service
+      - source_labels: ['__meta_docker_container_label_nomad_alloc_id']
+        target_label: nomad_alloc_id
