@@ -14,9 +14,9 @@ Each stage consumes the previous one: CI builds `app/`, publishes it to `ghcr.io
 ## Prerequisites
 | Tool | Version |
 |---|---|
-| Docker | 27.x |
-| Nomad | 1.9.x |
-| Consul | 1.20.x |
+| Docker | 25.0.3 |
+| Nomad | 2.1.1 |
+| Consul | 2.1.1 |
 | ShellCheck | 0.10.x |
 
 ## Quick Start
@@ -66,7 +66,7 @@ nomad job plan     -var image_tag=<sha> nomad/nginx-app.nomad.hcl
 nomad job run      -var image_tag=<sha> nomad/nginx-app.nomad.hcl
 nomad job status nginx-app
 ```
-Output: **TODO - paste the real output, including a healthy allocation.** Set `image_repo` default to your lowercase GHCR path. Resources are 100 MHz / 64 MB as specified (no deviation). If the GHCR package is private, add Docker auth to the Nomad client or make the package public.
+Observed result (full output in [docs/nomad-evidence.txt](docs/nomad-evidence.txt)): job validated and planned, then run. The deployment completed as successful with 1 allocation running and 1 healthy, the Consul health check on /healthz was passing, and healthcheck.sh returned HTTP 200 against the dynamic port. Resources are 100 MHz and 64 MB as specified, with no deviation. Image tag is the commit SHA. Ran on a single dev agent inside a GitHub Codespace.
 
 ## Task 6 - Loki
 See [monitoring/loki_setup.md](monitoring/loki_setup.md). Screenshot: **TODO** `![Grafana Explore](docs/screenshots/loki-explore.png)`
