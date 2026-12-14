@@ -53,7 +53,7 @@ docker run -d --name app -p 8080:8080 devops-intern-final:local
 docker images devops-intern-final:local
 curl -i localhost:8080/ ; curl -i localhost:8080/healthz
 ```
-Image size and curl output: **TODO - paste observed output.**
+Image size: 48.2 MB (limit 60 MB). curl localhost:8081/healthz returned HTTP 200 with body ok and header X-Build-Sha 55c2fc2. healthcheck.sh printed: OK: http://localhost:8081 returned HTTP 200. docker exec app id printed uid=101(nginx), so it runs as non-root. Host port 8081 was used because 8080 was busy on my machine.
 Design: pinned `nginx:1.27-alpine`, `USER nginx`, all writable paths in `/tmp`, port 8080, `HEALTHCHECK` on `/healthz`, `BUILD_SHA` in the page and `X-Build-Sha` header.
 
 ## Task 4 - CI
