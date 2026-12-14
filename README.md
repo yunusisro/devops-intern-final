@@ -44,7 +44,7 @@ Hostname:  vm
 Kernel:    6.18.44-fc-v1607
 ...
 ```
-Run `shellcheck scripts/*.sh` and paste the (clean) result here: **TODO**
+ShellCheck and hadolint run in the `lint` job of CI and pass with no errors (see the Actions tab).
 
 ## Task 3 - Container
 ```sh
@@ -57,7 +57,7 @@ Image size and curl output: **TODO - paste observed output.**
 Design: pinned `nginx:1.27-alpine`, `USER nginx`, all writable paths in `/tmp`, port 8080, `HEALTHCHECK` on `/healthz`, `BUILD_SHA` in the page and `X-Build-Sha` header.
 
 ## Task 4 - CI
-`.github/workflows/ci.yml`: lint -> build -> test -> publish (main pushes only). Token permissions are `contents: read`, with `packages: write` only in `publish`. The test job fails the pipeline if `healthcheck.sh` does not get 200. Link to green run: **TODO**.
+`.github/workflows/ci.yml`: lint -> build -> test -> publish (main pushes only). Token permissions are `contents: read`, with `packages: write` only in `publish`. The test job fails the pipeline if `healthcheck.sh` does not get 200. Green runs: https://github.com/yunusisro/devops-intern-final/actions
 
 ## Task 5 - Nomad
 ```sh
@@ -72,7 +72,10 @@ Observed result (full output in [docs/nomad-evidence.txt](docs/nomad-evidence.tx
 See [monitoring/loki_setup.md](monitoring/loki_setup.md). Screenshot: **TODO** `![Grafana Explore](docs/screenshots/loki-explore.png)`
 
 ## Troubleshooting
-**TODO - list at least three failures you actually encountered, with fix.** Do not copy placeholders.
+1. **CI test job failed with "Permission denied" on healthcheck.sh.** The executable flag was lost when the files passed through Windows. Fixed with `git update-index --chmod=+x scripts/*.sh`, committed, and CI went green.
+2. **Container would not start and curl showed a Jenkins page.** Port 8080 on my machine was already used by Jenkins, and healthcheck.sh reported OK against Jenkins instead of my app. Fixed by publishing on host port 8081 (`-p 8081:8080`).
+3. **git push returned 403 denied to another user.** Windows had saved credentials for a different GitHub account. Fixed by removing the entry from Windows Credential Manager and signing in again as the repo owner.
+4. **Promtail would have matched no containers.** The Docker `ancestor` filter does not accept wildcards. Fixed by keeping containers by name in relabel_configs.
 
 ## Known limitations
 - Single Nomad node, no TLS, no ACLs.
