@@ -1,0 +1,22 @@
+$ ./scripts/sysinfo.sh
+== Host report ==
+User:      codespace (effective UID 1000)
+Hostname:  codespaces-8a311e
+Kernel:    6.8.0-1070-azure
+Date:      2026-12-14T12:49:40+0000
+
+== Disk usage ==
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G   12G   19G  40% /
+
+== Memory usage ==
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       2.1Gi       167Mi        68Mi       5.9Gi       5.7Gi
+Swap:             0B          0B          0B
+
+== Docker daemon ==
+Docker daemon: running
+
+$ ./scripts/healthcheck.sh http://localhost:1
+FAIL: could not connect to http://localhost:1
+exit code: 1

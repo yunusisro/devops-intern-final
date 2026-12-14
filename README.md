@@ -33,17 +33,7 @@ docker rm -f app
 Feature branches, conventional commits, PRs merged into `main`, tag `v1.0.0`. See `git log --oneline --graph`.
 
 ## Task 2 - Scripts
-`scripts/sysinfo.sh` and `scripts/healthcheck.sh` (POSIX sh; `pipefail` is enabled where the shell supports it). Both are executable in Git. Sample output:
-```
-$ ./scripts/healthcheck.sh http://localhost:1
-FAIL: could not connect to http://localhost:1       (exit 1)
-$ ./scripts/sysinfo.sh
-== Host report ==
-User:      root (effective UID 0)
-Hostname:  vm
-Kernel:    6.18.44-fc-v1607
-...
-```
+`scripts/sysinfo.sh` and `scripts/healthcheck.sh` (POSIX sh; `pipefail` is enabled where the shell supports it). Both are executable in Git. Output from my own run is in [docs/script-output.txt](docs/script-output.txt).
 ShellCheck and hadolint run in the `lint` job of CI and pass with no errors (see the Actions tab).
 
 ## Task 3 - Container
@@ -69,7 +59,9 @@ nomad job status nginx-app
 Observed result (full output in [docs/nomad-evidence.txt](docs/nomad-evidence.txt)): job validated and planned, then run. The deployment completed as successful with 1 allocation running and 1 healthy, the Consul health check on /healthz was passing, and healthcheck.sh returned HTTP 200 against the dynamic port. Resources are 100 MHz and 64 MB as specified, with no deviation. Image tag is the commit SHA. Ran on a single dev agent inside a GitHub Codespace.
 
 ## Task 6 - Loki
-See [monitoring/loki_setup.md](monitoring/loki_setup.md). Screenshot: **TODO** `![Grafana Explore](docs/screenshots/loki-explore.png)`
+See [monitoring/loki_setup.md](monitoring/loki_setup.md). The 404 query returned the two requests to missing paths.
+
+![Grafana Explore](docs/screenshots/loki-explore.png)
 
 ## Troubleshooting
 1. **CI test job failed with "Permission denied" on healthcheck.sh.** The executable flag was lost when the files passed through Windows. Fixed with `git update-index --chmod=+x scripts/*.sh`, committed, and CI went green.
