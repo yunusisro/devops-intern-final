@@ -1,0 +1,120 @@
+$ nomad job validate
+Job Warnings:
+1 warning:
+
+* group "web" defines services, but neither the group nor any of its tasks have shutdown_delay set
+
+Job validation successful
+
+$ nomad job plan
++ Job: "nginx-app"
++ Task Group: "web" (1 create)
+  + Task: "nginx" (forces create)
+
+Scheduler dry-run:
+- All tasks successfully allocated.
+
+Job Warnings:
+1 warning:
+
+* group "web" defines services, but neither the group nor any of its tasks have shutdown_delay set
+
+Job Modify Index: 0
+To submit the job with version verification run:
+
+nomad job run -check-index 0 -var="image_tag=b8fcd3f30137f86e156a737a9dbe82da16deb085" nomad/nginx-app.nomad.hcl
+
+When running the job with the check-index flag, the job will only be run if the
+job modify index given matches the server-side version. If the index has
+changed, another user has modified the job and the plan's results are
+potentially invalid.
+
+$ nomad job run
+Job Warnings:
+1 warning:
+
+* group "web" defines services, but neither the group nor any of its tasks have shutdown_delay set
+
+
+
+==> View this job in the Web UI: http://127.0.0.1:4646/ui/jobs/nginx-app@default
+
+==> 2026-12-14T12:26:30Z: Monitoring evaluation "e2107b7e"
+    2026-12-14T12:26:30Z: Evaluation triggered by job "nginx-app"
+    2026-12-14T12:26:30Z: Allocation "617e8c33" created: node "32cb1600", group "web"
+    2026-12-14T12:26:31Z: Evaluation within deployment: "6d72edcf"
+    2026-12-14T12:26:31Z: Evaluation status changed: "pending" -> "complete"
+==> 2026-12-14T12:26:31Z: Evaluation "e2107b7e" finished with status "complete"
+==> 2026-12-14T12:26:31Z: Monitoring deployment "6d72edcf"
+    
+2026-12-14T12:26:31Z
+ID          = 6d72edcf
+Job ID      = nginx-app
+Job Version = 0
+Status      = running
+Description = Deployment is running
+
+Deployed
+Task Group  Auto Revert  Desired  Placed  Healthy  Unhealthy  Progress Deadline
+web         true         1        1       0        0          2026-12-14T12:36:30Z
+    
+2026-12-14T12:26:51Z
+ID          = 6d72edcf
+Job ID      = nginx-app
+Job Version = 0
+Status      = running
+Description = Deployment is running
+
+Deployed
+Task Group  Auto Revert  Desired  Placed  Healthy  Unhealthy  Progress Deadline
+web         true         1        1       1        0          2026-12-14T12:36:50Z
+    
+2026-12-14T12:26:52Z
+ID          = 6d72edcf
+Job ID      = nginx-app
+Job Version = 0
+Status      = successful
+Description = Deployment completed successfully
+
+Deployed
+Task Group  Auto Revert  Desired  Placed  Healthy  Unhealthy  Progress Deadline
+web         true         1        1       1        0          2026-12-14T12:36:50Z
+
+$ nomad job status nginx-app
+ID            = nginx-app
+Name          = nginx-app
+Submit Date   = 2026-12-14T12:26:30Z
+Type          = service
+Priority      = 50
+Datacenters   = dc1
+Namespace     = default
+Node Pool     = default
+Status        = running
+Periodic      = false
+Parameterized = false
+
+Summary
+Task Group  Queued  Starting  Running  Failed  Complete  Lost  Unknown
+web         0       0         1        0       0         0     0
+
+Latest Deployment
+ID          = 6d72edcf
+Status      = successful
+Description = Deployment completed successfully
+
+Deployed
+Task Group  Auto Revert  Desired  Placed  Healthy  Unhealthy  Progress Deadline
+web         true         1        1       1        0          2026-12-14T12:36:50Z
+
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+617e8c33  32cb1600  web         0        run      running  5m22s ago  5m2s ago
+
+
+==> View job details and metrics in the Web UI: http://127.0.0.1:4646/ui/jobs/nginx-app@default
+
+$ consul health check
+service: "nginx-app" check passing HTTP GET http://127.0.0.1:26563/healthz: 200 OK Output: ok
+
+$ ./scripts/healthcheck.sh http://localhost:26563
+OK: http://localhost:26563 returned HTTP 200
