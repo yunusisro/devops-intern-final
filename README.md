@@ -1,4 +1,4 @@
-[![CI](https://github.com/GITHUB_USER/devops-intern-final/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GITHUB_USER/devops-intern-final/actions/workflows/ci.yml)
+[![CI](https://github.com/yunusisro/devops-intern-final/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yunusisro/devops-intern-final/actions/workflows/ci.yml)
 
 # DevOps Intern Final Assessment
 
@@ -9,7 +9,7 @@
  git push/PR --> GitHub Actions --> GHCR image --> Nomad (docker) --> container logs --> Promtail --> Loki --> Grafana
                  lint/build/test    :<sha>,:latest   + Consul check                       (docker.sock)
 ```
-Each stage consumes the previous one: CI builds `app/`, publishes it to `ghcr.io/GITHUB_USER/devops-intern-final`, Nomad deploys that tag, and Promtail ships the container's stdout (NGINX access logs) to Loki.
+Each stage consumes the previous one: CI builds `app/`, publishes it to `ghcr.io/yunusisro/devops-intern-final`, Nomad deploys that tag, and Promtail ships the container's stdout (NGINX access logs) to Loki.
 
 ## Prerequisites
 | Tool | Version |
@@ -21,7 +21,7 @@ Each stage consumes the previous one: CI builds `app/`, publishes it to `ghcr.io
 
 ## Quick Start
 ```sh
-git clone https://github.com/GITHUB_USER/devops-intern-final.git && cd devops-intern-final
+git clone https://github.com/yunusisro/devops-intern-final.git && cd devops-intern-final
 docker build --build-arg BUILD_SHA=$(git rev-parse --short HEAD) -t devops-intern-final:local app
 docker run -d --name app -p 8080:8080 devops-intern-final:local
 ./scripts/healthcheck.sh

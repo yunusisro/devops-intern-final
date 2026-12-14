@@ -5,7 +5,7 @@ variable "image_tag" {
 
 variable "image_repo" {
   type        = string
-  default     = "ghcr.io/GITHUB_USER/devops-intern-final"
+  default     = "ghcr.io/yunusisro/devops-intern-final"
   description = "Image repository (lowercase)"
 }
 
