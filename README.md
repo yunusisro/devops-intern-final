@@ -2,7 +2,7 @@
 
 # DevOps Intern Final Assessment
 
-**Author:** YOUR NAME  **Submission date:** 2026-12-14
+**Author:** Yunus Israr  **Submission date:** 2026-12-14
 
 ## Architecture
 ```
